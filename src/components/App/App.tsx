@@ -64,7 +64,7 @@ export default function App() {
   return (
     <div className={css.app}>
       <SearchBar onSubmit={handleSearch} />
-      {totalPages > 0 && (
+      {isSuccess && totalPages > 0 && (
         <ReactPaginate
           pageCount={totalPages}
           pageRangeDisplayed={5}
