@@ -46,7 +46,7 @@ export default function App() {
     setCurrentPage(1);
   };
 
-  const { data, isLoading, isError } = useQuery<MoviesResponse>({
+  const { data, isLoading, isError, isSuccess } = useQuery<MoviesResponse>({
     queryKey: ['FilmsKey', searchQuery, currentPage],
     queryFn: () => searchFilms(searchQuery, currentPage),
     enabled: searchQuery !== '',
@@ -82,7 +82,7 @@ export default function App() {
       {isError && <ErrorMessage />}
 
       <Toaster position="top-center" reverseOrder={false} />
-      <MovieGrid movies={data?.results ?? []} onSelect={openModal} />
+      {isSuccess && <MovieGrid movies={data.results} onSelect={openModal} />}
       {isModalOpen && selectedMovie && (
         <MovieModal onClose={closeModal} movie={selectedMovie} />
       )}
