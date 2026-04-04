@@ -4,11 +4,12 @@ import toast, { Toaster } from 'react-hot-toast';
 import ReactPaginateModule, { type ReactPaginateProps } from 'react-paginate';
 import ErrorMessage from '../ErrorMessage/ErrorMessage';
 import Loader from '../Loader/Loader';
+
+import { searchFilms } from '../../services/movieService';
+import type { Movie } from '../../types/movie';
 import MovieGrid from '../MovieGrid/MovieGrid';
 import MovieModal from '../MovieModal/MovieModal';
 import SearchBar from '../SearchBar/SearchBar';
-import { searchFilms } from '../services/movieService';
-import type { Movie } from '../types/movie';
 import css from './App.module.css';
 
 interface MoviesResponse {
